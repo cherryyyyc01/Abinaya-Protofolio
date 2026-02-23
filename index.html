@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABINAYA PORTFOLIO</title>
+
+<style>
+
+/* ================= ROOT ================= */
+
+:root{
+--bg:#0e0f14;
+--card:#151722;
+--text:#f4f4f6;
+--muted:#9aa0a6;
+--accent:#c6a96b;
+--border:rgba(255,255,255,0.08);
+}
+
+body.light{
+--bg:#f5f2eb;
+--card:#ffffff;
+--text:#1c1c1c;
+--muted:#555;
+--accent:#a67c52;
+--border:rgba(0,0,0,0.08);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Inter,Segoe UI,sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+transition:.3s;
+}
+
+/* ===== Luxury Background Motif ===== */
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:
+radial-gradient(circle at 20% 30%, rgba(198,169,107,0.06), transparent 70%),
+radial-gradient(circle at 80% 70%, rgba(198,169,107,0.06), transparent 40%),
+url("data:image/svg+xml,%3Csvg width='120' height='120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c6a96b' stroke-opacity='0.04'%3E%3Ccircle cx='60' cy='60' r='50'/%3E%3C/g%3E%3C/svg%3E");
+background-size:cover,cover,120px 120px;
+z-index:-1;
+}
+
+/* ================= NAV ================= */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:10px;
+position:fixed;
+width:100%;
+background:rgba(0,0,0,0.35);
+backdrop-filter:blur(12px);
+z-index:100;
+}
+
+.logo{
+font-weight:600;
+letter-spacing:5px;
+}
+
+.menu-btn{
+font-size:24px;
+cursor:pointer;
+}
+
+/* ================= SECTIONS ================= */
+
+.section{
+padding:60px 50px;
+max-width:2000px;
+margin:auto;
+opacity:0;
+transform:translateY(40px);
+transition:.7s;
+}
+
+.section.visible{
+opacity:1;
+transform:translateY(0);
+}
+
+
+h1{font-size:2.4rem;margin-bottom:20px;margin-top:140px}
+h2{margin-bottom:20px;}
+p{color:var(--muted);line-height:1.6;}
+
+button{
+padding:10px 24px;
+border:none;
+border-radius:25px;
+background:var(--accent);
+color:#fff;
+cursor:pointer;
+margin-top:20px;
+}
+
+/* ================= CARDS ================= */
+
+.card{
+background:var(--card);
+padding:25px;
+border-radius:16px;
+border:1px solid var(--border);
+margin-bottom:20px;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+/* ================= GRID ================= */
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+@media(min-width:900px){
+.grid{grid-template-columns:1fr 1fr 1fr;}
+}
+
+/* ================= SKILLS ================= */
+
+.skill{
+margin-bottom:20px;
+}
+
+.bar{
+height:8px;
+background:var(--border);
+border-radius:10px;
+overflow:hidden;
+}
+
+.fill{
+height:100%;
+background:var(--accent);
+width:0%;
+transition:1.2s;
+}
+
+/* ================= TIMELINE ================= */
+
+.timeline{
+border-left:2px solid var(--accent);
+padding-left:20px;
+}
+
+/* ================= SETTINGS ================= */
+
+.settings-page{
+position:fixed;
+inset:0;
+background:var(--bg);
+transform:translateY(100%);
+transition:.4s;
+padding:120px 30px;
+z-index:300;
+overflow:auto;
+}
+
+.settings-page.active{
+transform:translateY(0);
+}
+
+.toggle{
+width:60px;
+height:30px;
+background:var(--border);
+border-radius:30px;
+position:relative;
+cursor:pointer;
+margin-top:10px;
+}
+
+.toggle::after{
+content:"";
+width:24px;
+height:24px;
+background:var(--accent);
+position:absolute;
+top:3px;
+left:3px;
+border-radius:50%;
+transition:.3s;
+}
+
+.toggle.active::after{
+left:33px;
+}
+
+footer{
+padding:60px 20px;
+text-align:center;
+border-top:1px solid var(--border);
+margin-top:60px;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">ABINAYA</div>
+<div class="menu-btn" onclick="openSettings()">⚙</div>
+</nav>
+
+<!-- HERO -->
+<section class="section" id="hero">
+<h1 data-key="heroTitle">Hi, I'm Abinaya</h1>
+<p data-key="heroDesc">Creative Developer & UI Designer crafting premium digital experiences.</p>
+<button onclick="scrollToSection('about')" data-key="explore">Explore</button>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+<h2 data-key="about">About Me</h2>
+<p data-key="aboutDesc">
+Passionate about building refined, immersive digital products with elegant interaction and structured design.
+</p>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+<h2 data-key="skills">Skills</h2>
+
+<div class="skill">
+<p>UI/UX Design</p>
+<div class="bar"><div class="fill" data-width="78%"></div></div>
+</div>
+
+<div class="skill">
+<p>Frontend Development</p>
+<div class="bar"><div class="fill" data-width="85%"></div></div>
+</div>
+
+<div class="skill">
+<p>Brand Strategy</p>
+<div class="bar"><div class="fill" data-width="95%"></div></div>
+</div>
+
+</section>
+
+<!-- PORTFOLIO -->
+<section class="section" id="portfolio">
+<h2 data-key="portfolio">Portfolio</h2>
+<div class="grid">
+<div class="card">Luxury Website</div>
+<div class="card">Brand Identity</div>
+<div class="card">Interactive UI</div>
+<div class="card">Modern Landing</div>
+<div class="card">Corporate Design</div>
+<div class="card">Creative Campaign</div>
+</div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience">
+<h2 data-key="experience">Experience</h2>
+<div class="timeline">
+<div class="card">
+<h3>Designer</h3>
+<p>2024 - Present</p>
+</div>
+<div class="card">
+<h3>Frontend Developer</h3>
+<p>2025 - 2026</p>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+<h2 data-key="contact">Contact</h2>
+<p>Email: zhanuanw@gmail.com</p>
+<p>Instagram: @abinaya_zw16</p>
+</section>
+
+<footer>
+<p>© 2026 ABINAYA PORTFOLIO</p>
+</footer>
+
+<!-- SETTINGS -->
+<div class="settings-page" id="settingsPage">
+<h2 data-key="settings">Settings</h2>
+
+<h3 data-key="language">Language</h3>
+<select onchange="changeLang(this.value)">
+<option value="en">English</option>
+<option value="id">Indonesia</option>
+</select>
+
+<h3 style="margin-top:30px;" data-key="theme">Theme</h3>
+<div class="toggle" id="themeToggle" onclick="toggleTheme()"></div>
+
+<button style="margin-top:40px;" onclick="closeSettings()" data-key="close">Close</button>
+</div>
+
+<script>
+
+/* ===== Reveal Animation ===== */
+
+const sections=document.querySelectorAll(".section");
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("visible");
+}
+});
+},{threshold:.2});
+sections.forEach(sec=>observer.observe(sec));
+
+/* ===== Skills Animation ===== */
+
+const fills=document.querySelectorAll(".fill");
+const skillObserver=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.style.width=entry.target.dataset.width;
+}
+});
+},{threshold:.5});
+fills.forEach(fill=>skillObserver.observe(fill));
+
+/* ===== Scroll ===== */
+
+function scrollToSection(id){
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+/* ===== Settings ===== */
+
+function openSettings(){
+document.getElementById("settingsPage").classList.add("active");
+}
+
+function closeSettings(){
+document.getElementById("settingsPage").classList.remove("active");
+}
+
+/* ===== Theme ===== */
+
+function toggleTheme(){
+document.body.classList.toggle("light");
+document.getElementById("themeToggle").classList.toggle("active");
+}
+
+/* ===== Language ===== */
+
+const translations={
+id:{
+heroTitle:"Hai, Saya Abinaya",
+heroDesc:"Developer kreatif & UI Designer.",
+about:"Tentang Saya",
+aboutDesc:"Berpengalaman membangun produk digital elegan.",
+skills:"Keahlian",
+portfolio:"Portofolio",
+experience:"Pengalaman",
+contact:"Kontak",
+settings:"Pengaturan",
+language:"Bahasa",
+theme:"Tema",
+explore:"Jelajahi",
+close:"Tutup"
+}
+};
+
+function changeLang(lang){
+if(translations[lang]){
+document.querySelectorAll("[data-key]").forEach(el=>{
+el.innerText=translations[lang][el.dataset.key]||el.innerText;
+});
+}
+}
+
+</script>
+
+</body>
+</html>
